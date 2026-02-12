@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mamboloco8</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="sfondo-neutro">
+
+    <div class="overlay">
+        <header>
+            <div class="banner-box">
+                <img src="assets/banner.jpg" alt="Logo Mercatino">
+            </div>
+
+            <h1>⚡ Seleziona le carte ⚡</h1>
+
+
+            <div class="profili-box">
+                <a href="https://www.vinted.it" target="_blank" class="btn-profile vinted">Vinted</a>
+                <a href="https://www.cardmarket.com" target="_blank" class="btn-profile cardmarket">Cardmarket</a>
+                <a href="https://www.cardtrader.com" target="_blank" class="btn-profile cardtrader">Cardtrader</a>
+            </div>
+            
+            <div class="filtri-btn">
+                <button class="btn-filtro btn-all attivo" onclick="filtra('tutte')">Tutte</button>
+                <button class="btn-filtro btn-pk" onclick="filtra('Pokemon')">Pokémon</button>
+                <button class="btn-filtro btn-db" onclick="filtra('Dragon Ball')">Dragon Ball</button>
+            </div>
+        </header>
+
+        <div class="container">
+            <div class="catalogo">
+                <div id="griglia" class="griglia-carte"></div>
+            </div>
+
+            <div class="mancolista-box">
+                <h3>Riepilogo <span id="conta-carte" style="color:#007bff">(0)</span></h3>
+                
+                <ul id="lista-scambi" class="lista-items">
+                    <li class="vuoto">Se non trovi la tua carta contattaci</li>
+                </ul>
+
+                <div class="input-group">
+                    <label>Il tuo Nome:</label>
+                    <input type="text" id="nome-utente" placeholder="Es. Mario Rossi">
+                </div>
+                <div class="input-group">
+                    <label>Note / Indirizzo:</label>
+                    <textarea id="messaggio-utente" rows="3" placeholder="Scrivi qui eventuali domande..."></textarea>
+                </div>
+
+                <div class="btn-container">
+                    <button onclick="inviaTelegram()" class="btn-telegram">
+                        Telegram ✈️
+                    </button>
+                </div>
+                <p style="font-size:11px; color:#666; text-align:center; margin-top:5px;">*Telegram copierà il testo, dovrai solo incollarlo.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/database.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>

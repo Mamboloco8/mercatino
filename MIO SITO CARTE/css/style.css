@@ -1,0 +1,127 @@
+/* === RESET E BASE === */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0; padding: 0; min-height: 100vh;
+    background-color: #121212; color: #e0e0e0;
+    background-size: cover; background-position: center; background-attachment: fixed; background-repeat: no-repeat;
+    transition: background-image 0.5s ease-in-out;
+}
+
+/* SFONDI */
+body.sfondo-neutro { background-image: none; background-color: #121212; }
+body.sfondo-pk { background-image: url('../assets/sfondopk.jpg'); }
+body.sfondo-db { background-image: url('../assets/sfondodb.jpg'); }
+
+/* === LAYOUT PRINCIPALE (PC) === */
+.container { 
+    max-width: 1200px; 
+    margin: 0 auto; 
+    display: flex; 
+    /* Questo è il trucco per tenere la barra a destra ferma in alto */
+    align-items: flex-start; 
+    gap: 25px; 
+    padding: 20px; 
+    position: relative; z-index: 2; 
+}
+
+/* === HEADER === */
+header { 
+    text-align: center; padding: 20px; 
+    background: rgba(30, 30, 30, 0.95); box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+    margin-bottom: 20px; border-bottom: 1px solid #333;
+    border-bottom-left-radius: 15px; border-bottom-right-radius: 15px;
+}
+h1 { margin: 10px 0; font-size: 2rem; color: #fff; text-shadow: 0 2px 5px black; }
+
+/* BANNER */
+.banner-box { width: 100%; max-width: 500px; margin: 0 auto 15px auto; text-align: center; }
+.banner-box img { width: 100%; height: auto; max-height: 180px; object-fit: contain; filter: drop-shadow(0 5px 5px rgba(0,0,0,0.5)); }
+
+/* BOTTONI PROFILI */
+.profili-box { display: flex; justify-content: center; gap: 10px; margin: 15px 0; flex-wrap: wrap; }
+.btn-profile { text-decoration: none; padding: 8px 18px; border-radius: 6px; color: white; font-weight: bold; font-size: 13px; box-shadow: 0 4px 6px rgba(0,0,0,0.4); transition: transform 0.2s; border: 1px solid rgba(255,255,255,0.1); }
+.btn-profile:hover { transform: translateY(-3px); opacity: 0.9; }
+.vinted { background-color: #00a4b4; } .cardmarket { background-color: #4a90e2; } .cardtrader { background-color: #2b4366; }
+
+/* FILTRI */
+.filtri-btn { margin-top: 15px; }
+.btn-filtro { padding: 8px 25px; border: none; border-radius: 20px; cursor: pointer; font-weight: bold; margin: 5px; transition: 0.2s; font-size: 14px; box-shadow: 0 4px 8px rgba(0,0,0,0.3); }
+.btn-filtro:hover { transform: scale(1.05); }
+.btn-all { background-color: #333; color: #ddd; border: 2px solid #555; } .btn-all.attivo { background-color: #eee; color: #111; }
+.btn-pk { background-color: #333; border: 2px solid #ffcb05; color: #ffcb05; } .btn-pk.attivo { background-color: #ffcb05; color: #2a75bb; }
+.btn-db { background-color: #333; border: 2px solid #f57d20; color: #f57d20; } .btn-db.attivo { background-color: #f57d20; color: white; }
+
+/* === CARTE CON IMMAGINI === */
+.catalogo { flex: 1; /* Occupa tutto lo spazio rimanente a sinistra */ }
+.griglia-carte { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 15px; }
+
+.card { 
+    background: rgba(40, 40, 40, 0.95); border-radius: 12px; padding: 12px; 
+    text-align: center; box-shadow: 0 5px 15px rgba(0,0,0,0.4); border: 1px solid #444; 
+    transition: transform 0.2s; position: relative; overflow: hidden;
+}
+.card:hover { transform: translateY(-5px); border-color: #777; }
+.card.pk { border-top: 5px solid #ffcb05; } .card.db { border-top: 5px solid #f57d20; }
+
+/* STILE IMMAGINE CARTA */
+.img-container {
+    width: 100%;
+    height: 180px; /* Altezza fissa per l'area immagine */
+    background: #222;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+}
+.card-img { width: 100%; height: 100%; object-fit: cover; /* Riempie il box immagine */ }
+.no-img { color: #555; font-size: 12px; font-weight: bold; text-transform: uppercase; }
+
+.card h3 { margin: 5px 0; font-size: 15px; color: #fff; height: 36px; display: flex; align-items: center; justify-content: center; line-height: 1.1; }
+.card p { font-size: 12px; color: #ccc; margin: 5px 0; }
+.seriale-box { font-family: monospace; background: #222; padding: 2px 6px; border-radius: 4px; font-size: 11px; color: #aaa; display: inline-block; margin-bottom: 5px; border: 1px dashed #555; }
+.tag { display: inline-block; padding: 4px 8px; border-radius: 4px; font-size: 10px; font-weight: bold; text-transform: uppercase; margin-bottom: 5px; color: white; position: absolute; top: 10px; right: 10px; box-shadow: 0 2px 4px rgba(0,0,0,0.5); }
+.tag-pk { background-color: #2a75bb; } .tag-db { background-color: #f57d20; } 
+button.add-btn { background-color: #007bff; color: white; border: none; padding: 10px; border-radius: 6px; cursor: pointer; width: 100%; font-weight: bold; margin-top: 5px; }
+button.add-btn:hover { background-color: #0056b3; }
+
+/* === BARRA LATERALE DESTRA (MANCOLISTA) === */
+.mancolista-box { 
+    /* Larghezza fissa per la sidebar su PC */
+    flex: 0 0 320px; 
+    min-width: 320px;
+    
+    background: rgba(40, 40, 40, 0.95); padding: 20px; border-radius: 12px; 
+    box-shadow: 0 8px 25px rgba(0,0,0,0.5); border: 1px solid #444;
+    
+    /* Blocca la barra quando scorri */
+    position: sticky; 
+    top: 20px; 
+    align-self: flex-start;
+}
+
+.mancolista-box h3 { color: #fff; margin-top: 0; font-size: 1.2rem; border-bottom: 1px solid #555; padding-bottom: 10px; }
+.lista-items { list-style: none; padding: 0; margin: 15px 0; max-height: 400px; overflow-y: auto; }
+.lista-items li { display: flex; justify-content: space-between; border-bottom: 1px solid #444; padding: 10px 0; font-size: 13px; align-items: center; color: #ddd; }
+.lista-items li.vuoto { color: #777; text-align: center; padding: 20px; font-style: italic; }
+.btn-remove { color: #ff4d4d; cursor: pointer; font-weight: bold; margin-left: 10px; padding: 5px; }
+
+/* FORM & CHAT */
+.input-group label { display: block; margin-bottom: 6px; font-weight: bold; font-size: 11px; text-transform: uppercase; color: #aaa; }
+.input-group input, .input-group textarea { width: 100%; padding: 12px; border: 1px solid #555; border-radius: 8px; background: #222; color: #fff; box-sizing: border-box; }
+.btn-container { display: flex; gap: 10px; margin-top: 20px; }
+.btn-whatsapp { flex: 1; background-color: #25D366; color: white; border: none; padding: 12px; font-size: 14px; font-weight: bold; border-radius: 8px; cursor: pointer; transition: transform 0.2s; }
+.btn-whatsapp:hover { background-color: #1ebc57; transform: translateY(-2px); }
+.btn-telegram { flex: 1; background-color: #0088cc; color: white; border: none; padding: 12px; font-size: 14px; font-weight: bold; border-radius: 8px; cursor: pointer; transition: transform 0.2s; }
+.btn-telegram:hover { background-color: #0077b5; transform: translateY(-2px); }
+
+/* === MOBILE === */
+@media (max-width: 850px) {
+    .container { flex-direction: column; padding: 10px; }
+    .mancolista-box { 
+        position: static; 
+        width: 100%; 
+        min-width: 0; 
+        flex: none; /* Reset flex su mobile */
+    }
+    .griglia-carte { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+}
